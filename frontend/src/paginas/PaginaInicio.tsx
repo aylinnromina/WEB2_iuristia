@@ -1,66 +1,193 @@
-import { ArrowRight, Check, GraduationCap, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpenCheck,
+  BriefcaseBusiness,
+  Building2,
+  Check,
+  CirclePlay,
+  Clock3,
+  FileCheck2,
+  GraduationCap,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Users,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { TarjetaCurso } from '../componentes/TarjetaCurso'
 import { cursosDemostracion } from '../datos/cursos'
+
+const imagenesCursos = [
+  '/images/legal-documentos.jpg',
+  '/images/legal-identidad.jpg',
+  '/images/academia-juridica-iuristia.png',
+]
 
 export function PaginaInicio() {
   return <>
-    <section className="hero-editorial">
-      <div className="hero-editorial-izquierda">
-        <span className="etiqueta-editorial">FORMACIÓN JURÍDICA PROFESIONAL</span>
-        <h1>Entiende el Derecho.<br />Protege lo que <em>construyes.</em></h1>
-        <p>Conocimiento jurídico claro para empresas, emprendedores, estudiantes y personas que necesitan tomar decisiones con mayor seguridad.</p>
-        <div className="hero-editorial-acciones">
-          <Link className="boton-editorial solido" to="/cursos">Ver todos los cursos</Link>
-          <Link className="enlace-editorial" to="/nosotros">Conocer IURISTIA <ArrowRight /></Link>
+    <section className="hero-impacto">
+      <img
+        className="hero-impacto-fondo"
+        src="/images/capacitacion-juridica-iuristia.png"
+        alt="Capacitación jurídica para empresas y estudiantes"
+      />
+      <div className="hero-impacto-capa" />
+      <div className="contenedor hero-impacto-contenido">
+        <div className="hero-impacto-texto">
+          <span className="insignia-impacto"><Sparkles /> Aprender hoy. Prevenir mañana.</span>
+          <h1>El Derecho explicado para <strong>hacerlo parte de tus decisiones.</strong></h1>
+          <p>
+            Formación jurídica práctica para proteger tu empresa, fortalecer tu
+            carrera y resolver dudas de la vida cotidiana.
+          </p>
+          <div className="hero-impacto-acciones">
+            <Link className="boton-impacto principal" to="/cursos">
+              Encontrar mi curso <ArrowRight />
+            </Link>
+            <Link className="boton-impacto transparente" to="/nosotros">
+              Descubrir IURISTIA
+            </Link>
+          </div>
+        </div>
+
+        <aside className="curso-flotante-impacto">
+          <span>Curso recomendado</span>
+          <h2>Bases legales para emprender</h2>
+          <p>Construye una empresa con estructura, prevención y seguridad jurídica.</p>
+          <div><small><Clock3 />6 horas</small><small>Inicial</small></div>
+          <Link to="/cursos/bases-legales-para-emprender">Ver programa <ArrowRight /></Link>
+        </aside>
+      </div>
+
+      <div className="contenedor metricas-impacto">
+        <div><strong>100%</strong><span>En línea y a tu ritmo</span></div>
+        <div><strong>3</strong><span>Perfiles de aprendizaje</span></div>
+        <div><strong>+ práctica</strong><span>Menos lenguaje complicado</span></div>
+        <div><strong>Hotmart</strong><span>Acceso seguro a los cursos</span></div>
+      </div>
+    </section>
+
+    <section className="buscador-impacto">
+      <div className="contenedor buscador-impacto-interior">
+        <div><Search /><span>¿Qué necesitas aprender?</span></div>
+        <Link to="/cursos">Derecho empresarial</Link>
+        <Link to="/cursos">Contratos</Link>
+        <Link to="/cursos">Protección de datos</Link>
+        <Link className="todos" to="/cursos">Ver todo <ArrowRight /></Link>
+      </div>
+    </section>
+
+    <section className="seccion cursos-impacto">
+      <div className="contenedor">
+        <header className="cabecera-seccion-impacto">
+          <div>
+            <span className="etiqueta-impacto">Cursos destacados</span>
+            <h2>Empieza con una habilidad que puedas aplicar.</h2>
+          </div>
+          <p>Programas diseñados alrededor de problemas reales, explicados paso a paso y disponibles en línea.</p>
+        </header>
+
+        <div className="cursos-impacto-grid">
+          {cursosDemostracion.map((curso, indice) =>
+            <article className="curso-impacto" key={curso.slug}>
+              <div className="curso-impacto-imagen">
+                <img src={imagenesCursos[indice]} alt="" />
+                <span>{curso.level}</span>
+              </div>
+              <div className="curso-impacto-contenido">
+                <small>{curso.category}</small>
+                <h3>{curso.title}</h3>
+                <p>{curso.description}</p>
+                <div className="curso-impacto-datos">
+                  <span><Clock3 />{curso.duration}</span>
+                  <span><Users />{curso.audience}</span>
+                </div>
+                <footer>
+                  <strong>{curso.price}</strong>
+                  <Link to={`/cursos/${curso.slug}`}>Conocer curso <ArrowRight /></Link>
+                </footer>
+              </div>
+            </article>
+          )}
+        </div>
+        <Link className="boton-impacto catalogo" to="/cursos">Explorar el catálogo completo <ArrowRight /></Link>
+      </div>
+    </section>
+
+    <section className="audiencias-impacto">
+      <div className="contenedor">
+        <header className="cabecera-seccion-impacto clara">
+          <div><span className="etiqueta-impacto">Una plataforma, distintos objetivos</span><h2>¿Qué quieres lograr?</h2></div>
+          <p>Elige el camino que mejor se ajusta a tu momento profesional, académico o personal.</p>
+        </header>
+        <div className="audiencias-impacto-grid">
+          <article>
+            <span>01</span><Building2 /><h3>Proteger mi empresa</h3>
+            <p>Formalización, contratos, cumplimiento, relaciones laborales y protección del patrimonio.</p>
+            <Link to="/cursos">Cursos para empresas <ArrowRight /></Link>
+          </article>
+          <article className="destacado">
+            <span>02</span><GraduationCap /><h3>Impulsar mi carrera</h3>
+            <p>Refuerza tus materias, comprende casos y desarrolla criterio jurídico aplicable.</p>
+            <Link to="/cursos">Cursos para estudiantes <ArrowRight /></Link>
+          </article>
+          <article>
+            <span>03</span><ShieldCheck /><h3>Conocer mis derechos</h3>
+            <p>Comprende temas legales cotidianos, especialmente en materia familiar y patrimonial.</p>
+            <Link to="/cursos">Cursos para público general <ArrowRight /></Link>
+          </article>
         </div>
       </div>
-      <div className="hero-editorial-derecha">
+    </section>
+
+    <section className="seccion beneficios-impacto">
+      <div className="contenedor beneficios-impacto-grid">
+        <div className="beneficios-impacto-presentacion">
+          <span className="etiqueta-impacto">Aprender con IURISTIA</span>
+          <h2>No se trata de memorizar leyes. Se trata de saber qué hacer.</h2>
+          <p>Convertimos conceptos jurídicos en herramientas útiles para reconocer riesgos y tomar decisiones informadas.</p>
+          <Link className="boton-impacto principal" to="/nosotros">Conocer nuestra metodología <ArrowRight /></Link>
+        </div>
+        <div className="beneficios-impacto-mosaico">
+          <article className="amplio"><BookOpenCheck /><h3>Contenido que se entiende</h3><p>Explicaciones claras sin perder rigor profesional.</p></article>
+          <article><BriefcaseBusiness /><h3>Casos reales</h3><p>Aprendizaje conectado con situaciones concretas.</p></article>
+          <article><FileCheck2 /><h3>Recursos útiles</h3><p>Material para consultar y aplicar después del curso.</p></article>
+          <article className="amplio acento"><Star /><h3>Enfoque preventivo</h3><p>Aprende antes de que una duda se convierta en un problema costoso.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section className="identidad-impacto">
+      <div className="contenedor identidad-impacto-grid">
+        <div className="identidad-impacto-titulo">
+          <span>IURISTIA · Crece · Trasciende</span>
+          <h2>Conocimiento jurídico que abre posibilidades.</h2>
+        </div>
+        <article><small>Misión</small><h3>Hacer el Derecho más accesible.</h3><p>Brindamos formación jurídica clara y práctica para que personas y organizaciones actúen con mayor seguridad.</p></article>
+        <article><small>Visión</small><h3>Crear una cultura legal preventiva.</h3><p>Buscamos ser una plataforma referente por su rigor, cercanía y capacidad de transformar conocimiento en acción.</p></article>
+      </div>
+    </section>
+
+    <section className="seccion video-impacto">
+      <div className="contenedor video-impacto-marco">
+        <div className="video-impacto-imagen">
+          <img src="/images/legal-documentos.jpg" alt="" />
+          <button type="button" aria-label="Video de presentación próximamente"><CirclePlay /></button>
+        </div>
         <div>
-          <span className="etiqueta-editorial oscura">QUIÉNES SOMOS</span>
-          <p className="declaracion-editorial">Una plataforma que convierte información jurídica compleja en conocimiento comprensible y aplicable.</p>
-          <p>Ayudamos a reconocer riesgos, comprender obligaciones y construir una base legal más sólida antes de que surjan los problemas.</p>
-        </div>
-        <div className="resumen-institucional">
-          <article><small>MISIÓN</small><p>Facilitar el acceso a conocimiento jurídico confiable, claro y útil.</p></article>
-          <article><small>VISIÓN</small><p>Ser una plataforma referente por su rigor, ética y aplicación práctica.</p></article>
+          <span className="etiqueta-impacto">Próximamente</span>
+          <h2>Conoce a las personas detrás de la formación.</h2>
+          <p>Este espacio queda preparado para el video del negocio o del instructor.</p>
+          <div><Check />Experiencia profesional <Check />Enfoque práctico <Check />Acompañamiento claro</div>
         </div>
       </div>
     </section>
 
-    <section className="franja-editorial"><div className="contenedor"><span>Empresas y PyMEs</span><span>Emprendimientos</span><span>Estudiantes</span><span>Público general</span></div></section>
-
-    <section className="seccion cursos-destacados"><div className="contenedor">
-      <div className="cabecera-editorial"><div><span className="etiqueta-editorial">CURSOS DESTACADOS</span><h2>Programas para comenzar.</h2></div><Link className="enlace-editorial" to="/cursos">Ver catálogo completo <ArrowRight /></Link></div>
-      <div className="grid-editorial-cursos">{cursosDemostracion.map(curso => <TarjetaCurso curso={curso} key={curso.slug} />)}</div>
-    </div></section>
-
-    <section className="programa-destacado">
-      <div className="programa-informacion">
-        <span className="etiqueta-editorial">PROGRAMA DESTACADO</span>
-        <h2>Bases legales para emprender.</h2>
-        <p>Un programa introductorio para comprender las decisiones jurídicas esenciales al comenzar o formalizar un negocio.</p>
-        <ul><li><Check />Estructura jurídica y obligaciones iniciales</li><li><Check />Protección del patrimonio personal</li><li><Check />Relaciones entre socios</li><li><Check />Prevención de riesgos frecuentes</li></ul>
-        <Link className="enlace-editorial" to="/cursos/bases-legales-para-emprender">Consultar programa <ArrowRight /></Link>
+    <section className="cta-impacto">
+      <div className="contenedor cta-impacto-interior">
+        <div><span>Tu siguiente decisión puede comenzar aquí.</span><h2>Aprende Derecho con propósito.</h2></div>
+        <div><Link className="boton-impacto claro" to="/cursos">Ver cursos <ArrowRight /></Link><Link className="cta-contacto" to="/contacto">Solicitar información</Link></div>
       </div>
-      <div className="programa-precio">
-        <span>DERECHO CORPORATIVO</span><strong>$1,290</strong><small>MXN · acceso mediante Hotmart</small>
-        <div><p>Duración <b>6 horas</b></p><p>Nivel <b>Inicial</b></p><p>Dirigido a <b>Emprendedores y PyMEs</b></p></div>
-        <a className="boton-editorial contorno" href="https://hotmart.com/es/marketplace" target="_blank" rel="noreferrer">Inscribirme en Hotmart</a>
-      </div>
-    </section>
-
-    <section className="seccion para-quien"><div className="contenedor para-quien-grid">
-      <div><span className="etiqueta-editorial">A QUIÉN NOS DIRIGIMOS</span><h2>Información jurídica para necesidades reales.</h2></div>
-      <div className="lista-publicos-editorial">
-        <article><ShieldCheck /><div><h3>Empresas y emprendimientos</h3><p>Prevención, cumplimiento, estructura jurídica, protección de datos y capacitación para equipos.</p></div></article>
-        <article><GraduationCap /><div><h3>Estudiantes y público general</h3><p>Cursos prácticos para reforzar estudios y comprender temas legales de interés personal o familiar.</p></div></article>
-      </div>
-    </div></section>
-
-    <section className="cta-dividido">
-      <div className="cta-emocional"><span>CRECE · TRASCIENDE</span><h2>Decidir con claridad cambia el resultado.</h2><p>Explora la formación disponible y comienza hoy.</p><Link className="boton-editorial claro" to="/cursos">Ver cursos</Link></div>
-      <div className="cta-racional"><span>LO QUE ENCUENTRAS EN IURISTIA</span><ul><li>Contenido jurídico comprensible</li><li>Casos y herramientas prácticas</li><li>Acceso flexible mediante Hotmart</li><li>Enfoque preventivo y profesional</li></ul><p className="firma-metodo">Conocer · Analizar · Aplicar · Trascender</p></div>
     </section>
   </>
 }
